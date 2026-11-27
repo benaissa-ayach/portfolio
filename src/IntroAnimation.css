@@ -1,0 +1,171 @@
+.portfolio-intro {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--cinema-black);
+  color: var(--cinema-white);
+}
+
+.intro-atmosphere {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 35% 46% at 34% 45%, color-mix(in srgb, var(--cinema-navy) 72%, transparent), transparent 76%),
+    radial-gradient(ellipse 33% 40% at 65% 52%, color-mix(in srgb, var(--cinema-red) 31%, transparent), transparent 76%);
+  animation: intro-atmosphere-in 700ms 1800ms ease-out both;
+}
+
+.intro-signature {
+  display: grid;
+  justify-items: center;
+  padding-inline: 1rem;
+  text-align: center;
+}
+
+.intro-mark {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: clamp(8.6rem, 23vw, 12rem);
+  margin-block-end: 1.9rem;
+}
+
+.intro-monogram {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  animation: intro-logo-visible 1ms 500ms step-end both, intro-logo-lit 700ms 1800ms ease-out both;
+}
+
+.intro-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: intro-draw var(--draw-duration) var(--draw-delay) cubic-bezier(.34, .18, .25, 1) both;
+}
+
+.intro-stroke-b { --draw-delay: 500ms; --draw-duration: 1070ms; }
+.intro-stroke-a { --draw-delay: 875ms; --draw-duration: 845ms; }
+.intro-stroke-bar { --draw-delay: 1500ms; --draw-duration: 300ms; }
+
+.intro-reflection-stop {
+  --reflection-color: var(--cinema-white);
+  stop-color: var(--cinema-white);
+  animation: intro-metal-reflection 700ms 1800ms ease-out both;
+}
+
+.intro-reflection-blue { --reflection-color: var(--cinema-steel); }
+.intro-reflection-silver { --reflection-color: color-mix(in srgb, var(--cinema-white) 82%, var(--cinema-steel)); }
+.intro-reflection-red { --reflection-color: color-mix(in srgb, var(--cinema-white) 52%, var(--cinema-crimson)); }
+
+.intro-light-sweep {
+  position: absolute;
+  inset: 20% -30%;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--cinema-white) 36%, transparent), color-mix(in srgb, var(--cinema-steel) 15%, transparent) 48%, transparent 72%);
+  mix-blend-mode: screen;
+  animation: intro-sweep 700ms 1800ms cubic-bezier(.35, 0, .25, 1) both;
+}
+
+.intro-name,
+.intro-role {
+  margin: 0;
+  animation: intro-type-in var(--intro-type-duration) var(--intro-type-delay) cubic-bezier(.2, .62, .3, 1) both;
+}
+
+.intro-name {
+  --intro-type-duration: 380ms;
+  --intro-type-delay: 2500ms;
+  color: var(--cinema-white);
+  font: 600 clamp(1rem, 3.2vw, 1.5rem)/1.4 "Poppins", Arial, sans-serif;
+  letter-spacing: .34em;
+  padding-inline-start: .34em;
+}
+
+.intro-role {
+  --intro-type-duration: 310ms;
+  --intro-type-delay: 2690ms;
+  margin-block-start: .72rem;
+  color: color-mix(in srgb, var(--cinema-white) 32%, var(--cinema-steel));
+  font: 400 clamp(.62rem, 1.8vw, .72rem)/1.45 "JetBrains Mono Variable", monospace;
+  letter-spacing: .2em;
+  padding-inline-start: .2em;
+}
+
+.intro-skip {
+  position: absolute;
+  inset-block-end: max(1.3rem, env(safe-area-inset-bottom));
+  inset-inline-end: clamp(1.3rem, 5vw, 4rem);
+  display: inline-flex;
+  align-items: center;
+  gap: .58rem;
+  min-height: 44px;
+  padding: .55rem .86rem;
+  border: 1px solid color-mix(in srgb, var(--cinema-steel) 50%, transparent);
+  border-radius: 5rem;
+  background: var(--cinema-black);
+  color: var(--cinema-white);
+  font-size: .82rem;
+  line-height: 1.2;
+  transition: background-color .2s ease, border-color .2s ease;
+  animation: intro-skip-visible 220ms 500ms ease-out both;
+}
+
+.intro-skip:hover { background-color: var(--cinema-midnight); border-color: var(--cinema-steel); }
+.intro-skip:focus-visible { outline-color: var(--cinema-steel); }
+[dir="rtl"] .intro-skip svg { transform: scaleX(-1); }
+
+@keyframes intro-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes intro-logo-visible {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}
+
+@keyframes intro-logo-lit {
+  from { filter: none; }
+  to {
+    filter:
+      drop-shadow(-4px 0 12px color-mix(in srgb, var(--cinema-steel) 54%, transparent))
+      drop-shadow(4px 0 12px color-mix(in srgb, var(--cinema-crimson) 50%, transparent));
+  }
+}
+
+@keyframes intro-metal-reflection {
+  to { stop-color: var(--reflection-color); }
+}
+
+@keyframes intro-atmosphere-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes intro-sweep {
+  0% { transform: translateX(-18%) scale(.55); opacity: 0; }
+  47% { opacity: .7; }
+  100% { transform: translateX(18%) scale(.65); opacity: 0; }
+}
+
+@keyframes intro-type-in {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes intro-skip-visible {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-stroke { animation: none !important; stroke-dashoffset: 0; }
+  .intro-monogram, .intro-atmosphere, .intro-name, .intro-role, .intro-skip { animation: none !important; }
+  .intro-light-sweep { display: none; }
+}

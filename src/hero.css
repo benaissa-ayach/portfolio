@@ -1,0 +1,236 @@
+:root {
+  --cinema-gutter: clamp(20px, 4.4vw, 76px);
+  --cinema-top: clamp(18px, 3.9svh, 38px);
+}
+
+.cinematic-hero {
+  --cinema-bottom: clamp(28px, 5.2svh, 61px);
+  --cinema-paper: var(--cinema-white);
+  --cinema-muted: color-mix(in srgb, var(--cinema-steel) 47%, var(--cinema-white));
+  --cinema-hero-focus: color-mix(in srgb, var(--cinema-steel) 64%, var(--cinema-white));
+  --portfolio-title-font: "Anton", Impact, "Arial Narrow", sans-serif;
+  --portfolio-title-size: min(22.7vw, 37.5svh);
+  --portfolio-title-top: 59%;
+  --portfolio-title-spacing: -.022em;
+  --portfolio-title-fill: var(--cinema-paper);
+  --portfolio-title-outline: color-mix(in srgb, var(--cinema-paper) 76%, transparent);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--cinema-black);
+  color: var(--cinema-paper);
+  border-block-end: 1px solid color-mix(in srgb, var(--cinema-paper) 13%, transparent);
+  touch-action: pan-y pinch-zoom;
+}
+
+.cinematic-lighting,
+.cinematic-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cinematic-lighting {
+  background:
+    radial-gradient(ellipse 57% 68% at 10% 53%, var(--cinema-navy) 0%, var(--cinema-midnight) 42%, transparent 78%),
+    radial-gradient(ellipse 52% 77% at 88% 44%, var(--cinema-burgundy) 0%, color-mix(in srgb, var(--cinema-burgundy) 54%, var(--cinema-black)) 44%, transparent 79%),
+    radial-gradient(ellipse 33% 57% at 46% 41%, color-mix(in srgb, var(--cinema-teal) 33%, transparent), transparent 88%),
+    radial-gradient(ellipse 32% 62% at 62% 44%, color-mix(in srgb, var(--cinema-red) 21%, transparent), transparent 91%);
+}
+
+.cinematic-lighting::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .13;
+  background-image: radial-gradient(var(--cinema-steel) 0.5px, transparent 0.72px);
+  background-size: 4px 4px;
+  mask-image: radial-gradient(ellipse at 50% 53%, black, transparent 77%);
+}
+
+.cinematic-hero > .portfolio-typography { z-index: 1; }
+
+.cinematic-portrait {
+  position: absolute;
+  left: 50%;
+  top: max(82px, 8.7%);
+  width: min(49vw, 67svh, 755px);
+  height: auto;
+  max-width: none;
+  transform: translate3d(
+    calc(-50% + var(--portfolio-depth-x, 0) * 7px),
+    calc(var(--portfolio-depth-y, 0) * 5px),
+    0
+  );
+  mask-image: linear-gradient(black 0 66%, rgb(0 0 0 / .8667) 77%, transparent 99%);
+}
+
+.cinematic-vignette {
+  z-index: 2;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--cinema-black) 91%, transparent) 0%, color-mix(in srgb, var(--cinema-black) 58%, transparent) 9%, transparent 31%);
+}
+
+.cinematic-rule, .cinematic-meta::before {
+  --rule-edge: color-mix(in srgb, var(--cinema-paper) 27%, transparent);
+  --rule-middle: color-mix(in srgb, var(--cinema-paper) 9%, transparent);
+  position: absolute;
+  z-index: 3;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--rule-edge), var(--rule-middle) 32%, transparent 48% 52%, var(--rule-middle) 68%, var(--rule-edge));
+}
+
+.cinematic-rule {
+  left: var(--cinema-gutter);
+  right: var(--cinema-gutter);
+  top: calc(var(--cinema-top) + 66px);
+}
+
+.cinematic-role, .cinematic-meta {
+  position: absolute;
+  z-index: 4;
+}
+
+.cinematic-role, .cinematic-status > p {
+  font: 500 .875rem/1.4 var(--mono);
+  letter-spacing: .095em;
+  text-transform: uppercase;
+}
+
+.cinematic-role {
+  top: calc(var(--cinema-top) + 17px);
+  left: var(--cinema-gutter);
+  max-width: calc(100% - 2 * var(--cinema-gutter) - 65px);
+  padding-inline-start: 20px;
+  color: var(--cinema-paper);
+}
+
+.cinematic-role::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .63em;
+  width: 11px;
+  height: 1px;
+  background: var(--cinema-steel);
+  box-shadow: 0 0 9px var(--cinema-ocean);
+}
+
+.cinematic-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 15px;
+  left: var(--cinema-gutter);
+  right: var(--cinema-gutter);
+  bottom: calc(var(--cinema-bottom) - 8px);
+  padding-block-start: 12px;
+  direction: ltr;
+}
+
+.cinematic-meta::before { content: ""; inset: 0 0 auto; }
+.cinematic-identity { text-align: left; padding-block-end: 8px; }
+[dir="rtl"] .cinematic-meta > div { direction: rtl; }
+
+.cinematic-identity h1 {
+  font-size: clamp(1.4rem, 2.65vw, 2.9rem);
+  line-height: 1.04;
+  font-weight: 600;
+  letter-spacing: -.06em;
+  text-transform: uppercase;
+}
+
+.cinematic-identity p {
+  margin-block-start: 8px;
+  color: var(--cinema-muted);
+  font-size: .92rem;
+  line-height: 1.4;
+}
+
+.cinematic-status {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  gap: 2px;
+  text-align: right;
+}
+
+[dir="rtl"] .cinematic-status { align-items: start; }
+
+.cinematic-status > p > span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-end: 8px;
+  vertical-align: .14em;
+  border-radius: 50%;
+  background: var(--cinema-hero-focus);
+  box-shadow: 0 0 10px var(--cinema-ocean);
+}
+
+.cinematic-status a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  color: var(--cinema-muted);
+  font-size: .86rem;
+}
+
+.cinematic-status a:hover, .cinematic-status a:focus-visible { color: var(--cinema-paper); }
+.cinematic-status a:focus-visible { outline-color: var(--cinema-hero-focus); }
+.cinematic-status a svg { transition: transform .2s ease; }
+.cinematic-status a:hover svg { transform: translateY(3px); }
+
+[dir="rtl"] .cinematic-role, [dir="rtl"] .cinematic-status > p,
+[dir="rtl"] .cinematic-identity h1 { letter-spacing: 0; }
+[dir="rtl"] .cinematic-role { padding-inline-start: 0; padding-left: 20px; }
+
+.profile-overview {
+  padding-block: clamp(46px, 7vw, 92px);
+  border-block-end: 1px solid var(--line);
+  background: linear-gradient(var(--section-veil), transparent);
+}
+
+.profile-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(23px, 5.5vw, 80px);
+}
+
+.profile-overview h2 { font-size: clamp(1.85rem, 3.5vw, 3.2rem); font-weight: 600; line-height: 1.15; letter-spacing: -.055em; }
+[dir="rtl"] .profile-overview h2 { letter-spacing: 0; }
+.profile-overview .typed-role { margin-block: 12px 17px; }
+.profile-overview-lead { color: var(--muted); line-height: 1.8; }
+.profile-overview-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-block-start: 20px; }
+
+@media (max-width: 760px) {
+  .cinematic-hero { --portfolio-title-size: min(25.5vw, 28svh); --portfolio-title-top: 50%; }
+  .cinematic-portrait { top: max(77px, 14%); width: min(82vw, 58svh, 590px); }
+  .cinematic-rule { top: calc(var(--cinema-top) + 55px); }
+  .cinematic-role { top: calc(var(--cinema-top) + 13px); font-size: .76rem; }
+  .cinematic-identity h1 { font-size: clamp(1.13rem, 5.25vw, 1.71rem); line-height: 1.13; }
+  .cinematic-identity p, .cinematic-status a { font-size: .8rem; }
+  .cinematic-status > p { font-size: .73rem; letter-spacing: .045em; }
+  .profile-overview-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 370px) {
+  .cinematic-role { font-size: .7rem; }
+  .cinematic-status > p { font-size: .67rem; }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  :root { --cinema-top: 12px; }
+  .cinematic-hero { --cinema-bottom: 15px; --portfolio-title-size: min(20vw, 34svh); }
+  .cinematic-portrait { top: 47px; width: min(48vw, 69svh); }
+  .cinematic-rule, .cinematic-meta::before { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-portrait { transform: translateX(-50%); }
+  .cinematic-status a:hover svg { transform: none; }
+}

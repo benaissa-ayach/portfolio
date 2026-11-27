@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#010101" />
+    <meta name="description" content="Benaissa Ayach is a junior full stack web developer and second-year Digital Development student in Morocco, available for an internship." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Benaissa Ayach — Junior Full Stack Web Developer" />
+    <meta property="og:description" content="Explore Benaissa Ayach’s projects, technical skills and education. Available for a web development internship in Morocco." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- portfolio-metadata -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Benaissa Ayach — Junior Full Stack Web Developer</title>
+    <script>
+      try {
+        const theme = localStorage.getItem('ba-theme')
+        if (theme === 'light') document.documentElement.dataset.theme = 'light'
+      } catch {}
+    </script>
+    <style>
+      html { background: var(--cinema-black, #010101); color: var(--cinema-white, #F2EFE8); }
+      html[data-theme="light"] { background: var(--cinema-white, #F2EFE8); color: var(--cinema-navy, #032543); }
+      .boot { position: fixed; inset: 0; background: var(--cinema-black, #010101); }
+    </style>
+  </head>
+  <body>
+    <div id="root"><div class="boot" aria-hidden="true"></div></div>
+    <noscript>
+      <style>.boot { display: none; }</style>
+      <main>
+        <h1>Benaissa Ayach</h1>
+        <p>Junior Full Stack Web Developer based in Morocco and available for an internship.</p>
+        <p>Enable JavaScript to explore the interactive portfolio.</p>
+        <a href="mailto:benaissaayach13@gmail.com">benaissaayach13@gmail.com</a>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

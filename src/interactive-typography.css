@@ -1,0 +1,77 @@
+.portfolio-typography {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  pointer-events: none;
+  --portfolio-mask-radius: clamp(54px, 9.5vw, 144px);
+}
+
+.portfolio-text-layer, .portfolio-portrait-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.portfolio-text-layer > span {
+  position: absolute;
+  left: 50%;
+  top: var(--portfolio-title-top, 59%);
+  transform: translate(-50%, -50%);
+  font-family: var(--portfolio-title-font, "Bebas Neue", Impact, "Arial Narrow", sans-serif);
+  font-size: var(--portfolio-title-size, 22vw);
+  font-weight: 400;
+  line-height: .92;
+  letter-spacing: var(--portfolio-title-spacing, .01em);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.portfolio-text-fill {
+  z-index: 1;
+  color: var(--portfolio-title-fill, var(--cinema-white));
+}
+
+.portfolio-typography[data-revealing="true"] .portfolio-text-fill {
+  --portfolio-cutout: radial-gradient(
+    circle var(--portfolio-mask-radius) at var(--portfolio-mask-x, 50%) var(--portfolio-mask-y, 50%),
+    rgb(0 0 0 / var(--portfolio-mask-alpha, 1)) 0% 38%,
+    black 100%
+  );
+  -webkit-mask-image: var(--portfolio-cutout);
+  mask-image: var(--portfolio-cutout);
+}
+
+.portfolio-portrait-layer { z-index: 2; }
+
+.portfolio-text-outline {
+  z-index: 3;
+  color: transparent;
+  -webkit-text-stroke: var(--portfolio-outline-width, clamp(.65px, .1vw, 1.45px))
+    var(--portfolio-title-outline, var(--cinema-white));
+}
+
+.portfolio-cursor {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  inline-size: 22px;
+  block-size: 22px;
+  transform: translate3d(var(--portfolio-cursor-x, 0px), var(--portfolio-cursor-y, 0px), 0) translate(-50%, -50%);
+  opacity: var(--portfolio-cursor-alpha, 0);
+  border: 1px solid color-mix(in srgb, var(--cinema-steel) 63%, var(--cinema-white));
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--cinema-white) 64%, transparent) 0 1px, transparent 1.5px);
+  box-shadow:
+    -3px 0 10px color-mix(in srgb, var(--cinema-ocean) 35%, transparent),
+    3px 0 10px color-mix(in srgb, var(--cinema-crimson) 28%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-typography[data-revealing="true"] .portfolio-text-fill {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .portfolio-cursor { display: none; }
+}
